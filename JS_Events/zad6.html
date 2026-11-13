@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Zadatak 6</title>
+</head>
+<body>
+  <h1>Učenici</h1>
+  <div id="popis"></div>
+
+  <h3>Dodaj ocjenu</h3>
+  <select id="odabir"></select>
+  <input type="number" id="ocjena" placeholder="Ocjena 1-5">
+  <button id="dodaj">Dodaj</button>
+  <p id="poruka"></p>
+
+  <script>
+    function Ucenik(ime, prezime, razred, ocjene) {
+      this.ime = ime;
+      this.prezime = prezime;
+      this.razred = razred;
+      this.ocjene = ocjene;
+
+      this.izracunajProsjek = function () {
+        if (this.ocjene.length === 0) {
+          return 0;
+        }
+        let zbroj = 0;
+        for (let i = 0; i < this.ocjene.length; i++) {
+          zbroj += this.ocjene[i];
+        }
+        return zbroj / this.ocjene.length;
+      };
+
+      this.dodajOcjenu = function (ocjena) {
+        this.ocjene.push(ocjena);
+      };
+
+      this.prikaziPodatke = function () {
+        return this.ime + " " + this.prezime + " (" + this.razred + "), ocjene: " +
+          this.ocjene.join(", ") + ", prosjek: " + this.izracunajProsjek().toFixed(2);
+      };
+    }
+
+    let ucenici = [
+      new Ucenik("Ana", "Horvat", "2.a", [5, 4, 5]),
+      new Ucenik("Marko", "Kovač", "2.a", [3, 4, 3]),
+      new Ucenik("Iva", "Babić", "2.b", [5, 5, 4])
+    ];
+
+    let popis = document.getElementById("popis");
+    let odabir = document.getElementById("odabir");
+    let poruka = document.getElementById("poruka");
+
+    function prikazi() {
+      popis.innerHTML = "";
+      ucenici.forEach(function (u) {
+        popis.innerHTML += "<p>" + u.prikaziPodatke() + "</p>";
+      });
+    }
+
+    ucenici.forEach(function (u, i) {
+      odabir.innerHTML += "<option value='" + i + "'>" + u.ime + " " + u.prezime + "</option>";
+    });
+
+    document.getElementById("dodaj").addEventListener("click", function () {
+      let ocjena = Number(document.getElementById("ocjena").value);
+
+      if (ocjena < 1 || ocjena > 5 || !Number.isInteger(ocjena)) {
+        poruka.textContent = "Ocjena mora biti od 1 do 5!";
+        return;
+      }
+
+      ucenici[odabir.value].dodajOcjenu(ocjena);
+      poruka.textContent = "Ocjena dodana.";
+      prikazi();
+    });
+
+    prikazi();
+  </script>
+</body>
+</html>

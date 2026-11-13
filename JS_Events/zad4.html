@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Zadatak 4</title>
+</head>
+<body>
+  <h1>Popis proizvoda</h1>
+  <button id="svi">Prikaži sve</button>
+  <button id="skupi">Skuplji od 50 €</button>
+  <button id="elektronika">Elektronika</button>
+  <button id="papirnica">Papirnica</button>
+  <ul id="popis"></ul>
+
+  <h3>Nazivi proizvoda:</h3>
+  <p id="nazivi"></p>
+
+  <script>
+    let proizvodi = [
+      { naziv: "Laptop", cijena: 799, kategorija: "Elektronika", stanjeZalihe: 5 },
+      { naziv: "Slušalice", cijena: 60, kategorija: "Elektronika", stanjeZalihe: 12 },
+      { naziv: "Miš", cijena: 15, kategorija: "Elektronika", stanjeZalihe: 30 },
+      { naziv: "Bilježnica", cijena: 3, kategorija: "Papirnica", stanjeZalihe: 100 },
+      { naziv: "Olovka", cijena: 1, kategorija: "Papirnica", stanjeZalihe: 200 },
+      { naziv: "Torba", cijena: 55, kategorija: "Papirnica", stanjeZalihe: 8 }
+    ];
+
+    let popis = document.getElementById("popis");
+
+    function ispisi(lista) {
+      popis.innerHTML = "";
+      lista.forEach(function (p) {
+        popis.innerHTML += "<li>" + p.naziv + " - " + p.cijena + " € - " +
+          p.kategorija + " - zaliha: " + p.stanjeZalihe + "</li>";
+      });
+    }
+
+    document.getElementById("svi").addEventListener("click", function () {
+      ispisi(proizvodi);
+    });
+
+    document.getElementById("skupi").addEventListener("click", function () {
+      let skupi = proizvodi.filter(function (p) {
+        return p.cijena > 50;
+      });
+      ispisi(skupi);
+    });
+
+    document.getElementById("elektronika").addEventListener("click", function () {
+      ispisi(proizvodi.filter(function (p) {
+        return p.kategorija === "Elektronika";
+      }));
+    });
+
+    document.getElementById("papirnica").addEventListener("click", function () {
+      ispisi(proizvodi.filter(function (p) {
+        return p.kategorija === "Papirnica";
+      }));
+    });
+
+    // map - novo polje naziva
+    let nazivi = proizvodi.map(function (p) {
+      return p.naziv;
+    });
+    document.getElementById("nazivi").textContent = nazivi.join(", ");
+
+    ispisi(proizvodi);
+  </script>
+</body>
+</html>

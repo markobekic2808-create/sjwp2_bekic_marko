@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Zadatak 1</title>
+</head>
+<body>
+  <h1>Brojač klikova</h1>
+  <h2 id="broj">0</h2>
+  <button id="plus">+</button>
+  <button id="minus">−</button>
+  <button id="reset">Reset</button>
+  <p id="poruka"></p>
+
+  <script>
+    let broj = 0;
+    let brojEl = document.getElementById("broj");
+    let porukaEl = document.getElementById("poruka");
+
+    function prikazi() {
+      brojEl.textContent = broj;
+      if (broj < 0) {
+        porukaEl.textContent = "Broj je negativan!";
+      } else {
+        porukaEl.textContent = "";
+      }
+    }
+
+    document.getElementById("plus").addEventListener("click", function () {
+      broj++;
+      prikazi();
+    });
+
+    document.getElementById("minus").addEventListener("click", function () {
+      broj--;
+      prikazi();
+    });
+
+    document.getElementById("reset").addEventListener("click", function () {
+      broj = 0;
+      prikazi();
+    });
+  </script>
+</body>
+</html>

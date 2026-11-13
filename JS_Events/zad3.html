@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Zadatak 3</title>
+</head>
+<body>
+  <h1>Kalkulator</h1>
+  <input type="number" id="a">
+  <select id="operacija">
+    <option value="zbroji">+</option>
+    <option value="oduzmi">-</option>
+    <option value="pomnozi">*</option>
+    <option value="podijeli">/</option>
+  </select>
+  <input type="number" id="b">
+  <button id="izracunaj">Izračunaj</button>
+  <p id="rezultat"></p>
+
+  <script>
+    function zbroji(a, b) {
+      return a + b;
+    }
+
+    function oduzmi(a, b) {
+      return a - b;
+    }
+
+    function pomnozi(a, b) {
+      return a * b;
+    }
+
+    function podijeli(a, b) {
+      return a / b;
+    }
+
+    
+    function izvrsi(a, b, operacija) {
+      return operacija(a, b);
+    }
+
+    document.getElementById("izracunaj").addEventListener("click", function () {
+      let aTekst = document.getElementById("a").value;
+      let bTekst = document.getElementById("b").value;
+      let a = Number(aTekst);
+      let b = Number(bTekst);
+      let op = document.getElementById("operacija").value;
+      let rezultat = document.getElementById("rezultat");
+
+      if (aTekst === "" || bTekst === "") {
+        rezultat.textContent = "Unesi oba broja!";
+        return;
+      }
+
+      let rez;
+      
+      if (op === "zbroji") {
+        rez = izvrsi(a, b, zbroji);
+      } else if (op === "oduzmi") {
+        rez = izvrsi(a, b, oduzmi);
+      } else if (op === "pomnozi") {
+        rez = izvrsi(a, b, pomnozi);
+      } else {
+        if (b === 0) {
+          rezultat.textContent = "Ne može se dijeliti s nulom!";
+          return;
+        }
+        rez = izvrsi(a, b, podijeli);
+      }
+
+      rezultat.textContent = "Rezultat: " + rez;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Zadatak 2</title>
+</head>
+<body>
+  <h1>Reakcija na tipkovnicu</h1>
+  <input type="text" id="unos">
+  <p id="poruka"></p>
+  <p>Pritisnuta tipka: <span id="tipka"></span></p>
+
+  <script>
+    let unos = document.getElementById("unos");
+    let poruka = document.getElementById("poruka");
+    let tipka = document.getElementById("tipka");
+
+    document.addEventListener("keydown", function (event) {
+     
+      if (document.activeElement !== unos) {
+        return;
+      }
+
+      tipka.textContent = event.key;
+
+      if (event.key === "Enter") {
+        poruka.textContent = "Potvrđeno";
+      }
+      if (event.key === "Escape") {
+        unos.value = "";
+        poruka.textContent = "";
+      }
+    });
+  </script>
+</body>
+</html>

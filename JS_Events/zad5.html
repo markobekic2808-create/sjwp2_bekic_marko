@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Zadatak 5</title>
+</head>
+<body>
+  <h1>Semafor</h1>
+  <p id="stanje"></p>
+  <button id="crvena">Crvena</button>
+  <button id="zuta">Žuta</button>
+  <button id="zelena">Zelena</button>
+  <br><br>
+  <button id="ukljuci">Uključi</button>
+  <button id="iskljuci">Isključi</button>
+
+  <script>
+    let semafor = {
+      boja: "crvena",
+      trajanje: 5,
+      ukljucen: false,
+
+      promijeniBoju: function (novaBoja) {
+        if (this.ukljucen === false) {
+          alert("Semafor je isključen!");
+          return;
+        }
+        this.boja = novaBoja;
+      },
+
+      ukljuci: function () {
+        this.ukljucen = true;
+      },
+
+      iskljuci: function () {
+        this.ukljucen = false;
+      },
+
+      prikaziStanje: function () {
+        if (this.ukljucen) {
+          return "Uključen, boja: " + this.boja + ", trajanje: " + this.trajanje + " s";
+        } else {
+          return "Isključen";
+        }
+      }
+    };
+
+    let stanje = document.getElementById("stanje");
+
+    function osvjezi() {
+      stanje.textContent = semafor.prikaziStanje();
+    }
+
+    document.getElementById("crvena").addEventListener("click", function () {
+      semafor.promijeniBoju("crvena");
+      osvjezi();
+    });
+
+    document.getElementById("zuta").addEventListener("click", function () {
+      semafor.promijeniBoju("žuta");
+      osvjezi();
+    });
+
+    document.getElementById("zelena").addEventListener("click", function () {
+      semafor.promijeniBoju("zelena");
+      osvjezi();
+    });
+
+    document.getElementById("ukljuci").addEventListener("click", function () {
+      semafor.ukljuci();
+      osvjezi();
+    });
+
+    document.getElementById("iskljuci").addEventListener("click", function () {
+      semafor.iskljuci();
+      osvjezi();
+    });
+
+    osvjezi();
+  </script>
+</body>
+</html>
