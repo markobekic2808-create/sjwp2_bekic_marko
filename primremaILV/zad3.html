@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kviz s vremenskim ograničenjem</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; padding: 0 16px; text-align: center; }
+    button { display: block; width: 100%; margin: 8px 0; padding: 12px; font-size: 16px; cursor: pointer; }
+    button:disabled { cursor: default; color: #000; }
+    .tocno { background: #9be29b; }
+    .netocno { background: #f29b9b; }
+    .skriveno { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Kviz</h1>
+
+  <div id="kviz">
+    <p id="brojPitanja"></p>
+    <p id="vrijeme"></p>
+    <h2 id="pitanje"></h2>
+    <div id="odgovori"></div>
+    <p id="poruka"></p>
+  </div>
+
+  <div id="rezultat" class="skriveno">
+    <h2 id="bodovi"></h2>
+    <button id="novaIgra">Nova igra</button>
+  </div>
+
+  <script src="zad3.js"></script>
+</body>
+</html>

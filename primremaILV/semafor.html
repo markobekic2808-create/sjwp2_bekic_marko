@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Objekt semafor</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin: 40px 16px; }
+    #kuciste { display: inline-block; background: #222; padding: 16px; border-radius: 16px; }
+    .svjetlo { width: 80px; height: 80px; margin: 10px; border-radius: 50%; background: #555; }
+    #crveno.aktivno { background: red; }
+    #zuto.aktivno { background: yellow; }
+    #zeleno.aktivno { background: limegreen; }
+    button { padding: 10px 16px; margin: 4px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Semafor</h1>
+
+  <div id="kuciste">
+    <div id="crveno" class="svjetlo"></div>
+    <div id="zuto" class="svjetlo"></div>
+    <div id="zeleno" class="svjetlo"></div>
+  </div>
+
+  <p id="stanje"></p>
+
+  <div>
+    <button id="btnUkljuci">Uključi</button>
+    <button id="btnIskljuci">Isključi</button>
+  </div>
+  <div>
+    <button id="btnCrvena">Crvena</button>
+    <button id="btnZuta">Žuta</button>
+    <button id="btnZelena">Zelena</button>
+  </div>
+
+  <script src="semafor.js"></script>
+</body>
+</html>
