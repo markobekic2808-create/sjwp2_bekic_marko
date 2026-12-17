@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zadatak 5</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 40px;
+      }
+
+      .semafor {
+        background: black;
+        padding: 20px;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .svjetlo {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: grey;
+      }
+
+      #crveno.upaljeno {
+        background: red;
+      }
+
+      #zuto.upaljeno {
+        background: yellow;
+      }
+
+      #zeleno.upaljeno {
+        background: green;
+      }
+
+      .gumbi {
+        margin-top: 25px;
+        display: flex;
+        gap: 10px;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Zadatak 5</h1>
+
+    <div class="semafor">
+      <div id="crveno" class="svjetlo"></div>
+      <div id="zuto" class="svjetlo"></div>
+      <div id="zeleno" class="svjetlo"></div>
+    </div>
+
+    <div class="gumbi">
+      <button id="pokreni">Pokreni</button>
+      <button id="zaustavi">Zaustavi</button>
+    </div>
+
+    <script src="zad5.js"></script>
+  </body>
+</html>

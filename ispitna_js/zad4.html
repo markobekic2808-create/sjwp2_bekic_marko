@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Reakcija na boju</title>
+    <style>
+      #pravokutnik {
+        width: 300px;
+        height: 180px;
+        background: #c0392b;
+        color: #fff;
+        font-size: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        user-select: none;
+        margin: 20px 0;
+      }
+      #pravokutnik.zeleno {
+        background: green;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Reakcija na boju</h1>
+    <p>Klikni Pokreni. Kad pravokutnik postane zelen, klikni ga što brže.</p>
+
+    <button id="pokreni">Pokreni</button>
+    <div id="pravokutnik">Čekaj...</div>
+    <p id="poruka"></p>
+
+    <script src="zad4.js"></script>
+  </body>
+</html>

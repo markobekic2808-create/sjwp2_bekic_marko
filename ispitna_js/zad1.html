@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>zadatak 1</title>
+  </head>
+
+  <body>
+    <h1>Dobrodosli</h1>
+    <p id="poruka"></p>
+    <input id="input" type="text" />
+    <button id="prikazi">Unesi ime</button>
+
+    <script>
+      let input = document.getElementById("input");
+      const poruka = document.getElementById("poruka");
+      const prikazi = document.getElementById("prikazi");
+      prikazi.onclick = function () {
+        poruka.textContent =
+          "Pozdrav " + input.value + "! Dobrodošao na stranicu.";
+      };
+    </script>
+  </body>
+</html>

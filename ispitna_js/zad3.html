@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>zadatak 3</title>
+  </head>
+
+  <body>
+    <p id="tekst"></p>
+    <button id="ubrzaj">Ubrzaj</button>
+    <button id="uspori">Uspori</button>
+
+    <script>
+      let tekst = document.getElementById("tekst");
+      function osvjezi() {
+        tekst.textContent = automobil.PrikaziPodatke();
+      }
+      let automobil = {
+        marka: "Škoda",
+
+        model: "Octavia",
+
+        godina: 2020,
+
+        brzina: 10,
+
+        PrikaziPodatke: function () {
+          return (
+            this.marka +
+            " " +
+            this.model +
+            " " +
+            this.godina +
+            " " +
+            this.brzina
+          );
+        },
+        ubrzaj: function () {
+          document
+            .getElementById("ubrzaj")
+            .addEventListener("click", function () {
+              this.brzina += 10;
+              osvjezi();
+            });
+        },
+
+        uspori: function () {
+          document
+            .getElementById("uspori")
+            .addEventListener("click", function () {
+              if (this.brzina >= 10) {
+                this.brzina -= 10;
+                osvjezi();
+              }
+            });
+        },
+      };
+      tekst.textContent = automobil.PrikaziPodatke();
+    </script>
+  </body>
+</html>

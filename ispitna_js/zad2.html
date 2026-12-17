@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>zadatak 2</title>
+  </head>
+  <body>
+    <h1>Promjena izgleda</h1>
+
+    <p id="text">
+      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Iste distinctio
+      recusandae itaque aliquam expedita facilis, fugiat quibusdam natus a,
+      dolor voluptas fugit explicabo maiores vitae cupiditate, nemo voluptatum
+      excepturi alias.
+    </p>
+    <button id="crv">Crvena</button>
+    <button id="pla">Plava</button>
+    <button id="zel">Zelena</button>
+
+    <script>
+      let tekst = document.getElementById("text");
+
+      document.getElementById("crv").addEventListener("click", function () {
+        tekst.style.color = "red";
+      });
+
+      document.getElementById("pla").addEventListener("click", function () {
+        tekst.style.color = "blue";
+      });
+
+      document.getElementById("zel").addEventListener("click", function () {
+        tekst.style.color = "green";
+      });
+    </script>
+  </body>
+</html>
